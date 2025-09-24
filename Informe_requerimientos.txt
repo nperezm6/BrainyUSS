@@ -1,0 +1,187 @@
+Requisitos técnicos DevOps/QA (obligatorios)
+1. Pipeline en Azure DevOps
+Ejecuta build + tests unitarios + análisis SonarCloud; publica resultados de pruebas
+y cobertura. El pipeline debe fallar si no se cumplen los umbrales (quality gate).
+2. Pruebas unitarias y cobertura
+Cobertura ≥ 90% publicada en el pipeline y en SonarCloud.
+3. SonarCloud
+Integración con organización/clave y publicación de cobertura.
+Bugs (errores de programación): 0.
+Code Smells: 0.
+Vulnerabilidades: ≤ 1 (máximo una).
+4. Lighthouse (Frontend)
+Ejecutar Lighthouse Desktop sobre la app (URL o build/serve local documentado).
+Entregar reportes + plan de mejoras priorizado (Performance, Accessibility, Best
+Practices, SEO) con trazabilidad al commit evaluado.
+5. OWASP ZAP (Frontend y Backend)
+Inspección dinámica obligatoria de Frontend y Backend con OWASP ZAP.
+Entregar reportes de escaneo (al menos resumen + hallazgos priorizados) y plan de
+remediación.
+Declarar endpoints/URLs evaluados y el commit/versión correspondiente.
+Los hallazgos de seguridad verificados se considerarán en el conteo de
+vulnerabilidades permitido.
+Condiciones mínimas obligatorias (gating)
+Coverage overall ≥ 90%.
+Bugs = 0 y Code Smells = 0 (según SonarCloud).
+Vulnerabilidades ≤ 1 (considerando en conjunto SonarCloud y OWASP ZAP).
+Si no se cumplen, el componente DevOps/QA se califica Insuficiente y se exigirá
+corrección en laboratorio.
+Rúbrica de evaluación (100 puntos)
+A) Definición del proyecto y contexto (15 pts)
+Nivel Descripción
+Excelente (13–15) Contexto de negocio claro y
+pertinente a las funcionalidades, RF
+de alto nivel, GUIs, usuarios y casos
+de uso bien definidos; coherencia con
+la necesidad organizacional.
+Suficiente (10–12) Cobertura parcial: falta profundidad en
+1–2 ítems (p.ej., GUIs superficiales o
+RF genéricos), pero permite entender
+el proyecto.
+Insuficiente (0–9) Vacíos relevantes; inconsistencias o
+falta de elementos clave
+(usuarios/casos de uso no definidos).
+B) Plan de Aseguramiento de Calidad (IEEE 730-2014) (35 pts)
+Subcriterio Puntos
+Overview completo y contextualizado
+(Scope, Purpose, Field, Limitations,
+Conformance, Usage, Organization)
+7
+Referencias normativas y definiciones
+(consistentes y aplicadas en el plan)
+6
+Conceptos clave SQA (4.x) aplicados
+al caso y alineados a requisitos
+10
+Proceso SQA (5.x): implementación,
+product assurance y process
+assurance con actividades,
+responsables, métricas y artefactos
+12
+C) Implementación DevOps/QA (40 pts)
+Criterio Excelente Suficiente Insuficiente Pts
+C1. Pipeline
+Azure DevOps
+Build/Test/Analyze
+versionado,
+reproducible;
+publica pruebas y
+cobertura;
+stages/artefactos
+claros.
+Corre con
+configuraciones
+mínimas o
+evidencias
+parciales.
+No corre, no
+publica
+evidencias o
+no es
+reproducible.
+10
+C2. Pruebas y
+Cobertura
+Tests pasan y
+coverage ≥ 90%
+(overall) publicado
+y verificable.
+Tests pasan
+pero coverage
+85–89% o
+publishing
+incompleto.
+Coverage <
+85% o sin
+publicación.
+8
+C3. SonarCloud
+– Calidad
+0 Bugs, 0 Code
+Smells; métricas
+consistentes con
+el run.
+1–2 smells
+menores con
+plan de
+remediación.
+Cualquier Bug
+o múltiples
+smells sin plan.
+8
+C4. Seguridad
+(SonarCloud +
+OWASP ZAP)
+Vulnerabilidades ≤
+1 (global), sin
+críticas; ZAP sin
+hallazgos altos;
+plan/mitigación
+documentado.
+Hallazgos
+medianos con
+plan claro y
+fechas; sin
+altos; total
+vulnerabilidades
+mantenido en ≤
+1.
+Hallazgos altos
+en ZAP o >1
+vulnerabilidad
+total sin plan.
+6
+C5. Lighthouse
+Frontend
+Reporte Desktop y
+Mobile + plan de
+mejoras priorizado
+y trazado al
+commit/URL.
+Reporte sin
+análisis o sin
+trazabilidad
+clara.
+Sin reporte o
+no verificable.
+6
+C6. Trazabilidad
+y
+Reproducibilidad
+Enlaces/IDs de
+run, SonarCloud,
+ZAP y commit
+claros; todo
+corrobora en
+laboratorio.
+Evidencias
+parciales; se
+corrobora con
+observaciones.
+Inconsistencias
+o no se puede
+corroborar.
+2
+D) Calidad del informe y presentación (10 pts)
+Nivel Descripción
+Excelente (9–10) Documento claro, ordenado, sin
+faltas; figuras/tablas legibles;
+referencias correctas; evidencias bien
+integradas (pipeline, SonarCloud,
+Lighthouse, ZAP).
+Suficiente (7–8) Presentación adecuada con detalles
+menores a corregir.
+Insuficiente (0–6) Problemas de redacción/estructura
+que dificultan la comprensión; faltan
+elementos formales.
+Verificación en laboratorio (obligatoria)
+Se abrirá el pipeline en Azure DevOps (último run): logs, artefactos, resultados de
+pruebas y cobertura.
+Se revisará SonarCloud (Bugs, Vulnerabilities, Code Smells, Coverage).
+Se validarán los reportes Lighthouse y OWASP ZAP y su correspondencia con el
+commit/URL declarado.
+Cualquier discrepancia entre informe y evidencias impactará la calificación del
+componente C y podrá requerir corrección inmediata.
+Observaciones finales
+Proyecto individual: cualquier similitud sustantiva entre repositorios/evidencias será
+tratada como falta grave.
