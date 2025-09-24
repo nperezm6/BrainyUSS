@@ -14,7 +14,7 @@ const ChatSidebar = () => {
   const [inputValue, setInputValue] = useState('');
   const [isMinimized, setIsMinimized] = useState(false);
 
-  const handleSendMessage = () => {
+  const handleSendMessage = async () => {
     if (!inputValue.trim()) return;
 
     const userMessage: ChatMessage = {
@@ -26,34 +26,39 @@ const ChatSidebar = () => {
 
     setMessages(prev => [...prev, userMessage]);
 
-    // Simular respuesta del bot
-    setTimeout(() => {
+    // Llamar al backend para obtener respuesta del bot
+    try {
+      const api = (import.meta.env.VITE_API_URL as string) || 'http://localhost:3000';
+      const res = await fetch(`${api}/api/chat/query`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: inputValue })
+      });
+      const data = await res.json();
+      const botText = data.answer?.choices ? JSON.stringify(data.answer) : data.answer || data;
       const botMessage: ChatMessage = {
         id: (Date.now() + 1).toString(),
-        text: getBotResponse(inputValue),
+        text: typeof botText === 'string' ? botText : JSON.stringify(botText),
         sender: 'bot',
         timestamp: new Date()
       };
       setMessages(prev => [...prev, botMessage]);
-    }, 1000);
+    } catch (err) {
+      const botMessage: ChatMessage = {
+        id: (Date.now() + 1).toString(),
+        text: 'Error al conectar con el chatbot. Intenta nuevamente más tarde.',
+        sender: 'bot',
+        timestamp: new Date()
+      };
+      setMessages(prev => [...prev, botMessage]);
+    }
 
     setInputValue('');
   };
 
-  const getBotResponse = (userInput: string): string => {
-    const input = userInput.toLowerCase();
-    
-    if (input.includes('matemáticas') || input.includes('cálculo')) {
-      return 'Te puedo ayudar con matemáticas. Revisa los apuntes de "Fundamentos de Cálculo Diferencial" que tienen excelentes ejercicios resueltos.';
-    } else if (input.includes('programación') || input.includes('código')) {
-      return 'Para programación, te recomiendo los apuntes de "Programación Orientada a Objetos en Java" y "Algoritmos y Estructuras de Datos".';
-    } else if (input.includes('machine learning') || input.includes('ia')) {
-      return 'Los apuntes de "Machine Learning: Redes Neuronales" son excelentes para empezar con IA. Incluyen implementaciones prácticas.';
-    } else if (input.includes('base') && input.includes('datos')) {
-      return 'Para bases de datos, consulta "Diseño de Bases de Datos Relacionales" que cubre normalización y SQL avanzado.';
-    } else {
-      return 'Puedo ayudarte a encontrar apuntes específicos, resolver dudas sobre materias, o recomendarte recursos según tu carrera. ¿Qué necesitas?';
-    }
+  const getBotResponse = (_userInput: string): string => {
+    // ahora la respuesta viene desde el backend; esto se mantiene por compatibilidad
+    return 'Consultando al chatbot...';
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {

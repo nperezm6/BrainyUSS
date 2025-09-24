@@ -5,6 +5,7 @@ import { Note } from '../types/Note';
 
 const NotesGrid = () => {
   const [notes, setNotes] = useState<Note[]>(mockNotes);
+  const [filter, setFilter] = useState('');
 
   const handleRatingChange = (noteId: string, newRating: number) => {
     setNotes(prevNotes =>
@@ -13,6 +14,18 @@ const NotesGrid = () => {
       )
     );
   };
+
+  const handleDownload = (noteId: string) => {
+    setNotes(prevNotes => prevNotes.map(n => n.id === noteId ? { ...n, downloadCount: (n.downloadCount || 0) + 1 } : n));
+  };
+
+  const handleView = (note: Note) => {
+    // increment visits locally (visual feedback)
+    setNotes(prevNotes => prevNotes.map(n => n.id === note.id ? { ...n, downloadCount: (n.downloadCount || 0) + 1 } : n));
+    if ((note as any).contentUrl) window.open((note as any).contentUrl, '_blank');
+  };
+
+  const filtered = notes.filter(n => !filter || n.subject.includes(filter) || n.title.includes(filter));
 
   return (
     <div className="p-6">
@@ -27,14 +40,14 @@ const NotesGrid = () => {
         <div className="mt-4 flex items-center space-x-4 text-sm text-muted-foreground">
           <span className="flex items-center space-x-2">
             <div className="w-2 h-2 bg-primary rounded-full"></div>
-            <span>{notes.length} apuntes disponibles</span>
+            <span>{filtered.length} apuntes disponibles</span>
           </span>
         </div>
       </div>
 
       {/* Grid de tarjetas */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-8">
-        {notes.map((note, index) => (
+        {filtered.map((note, index) => (
           <div 
             key={note.id} 
             className="animate-slide-up"
@@ -43,7 +56,7 @@ const NotesGrid = () => {
               animationFillMode: 'both'
             }}
           >
-            <NoteCard note={note} onRatingChange={handleRatingChange} />
+            <NoteCard note={note} onRatingChange={handleRatingChange} onDownload={handleDownload} onView={handleView} />
           </div>
         ))}
       </div>

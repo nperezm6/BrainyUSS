@@ -6,6 +6,8 @@ import StarRating from './StarRating';
 interface NoteCardProps {
   note: Note;
   onRatingChange?: (noteId: string, rating: number) => void;
+  onView?: (note: Note) => void;
+  onDownload?: (noteId: string) => void;
 }
 
 const NoteCard: React.FC<NoteCardProps> = ({ note, onRatingChange }) => {
@@ -63,11 +65,27 @@ const NoteCard: React.FC<NoteCardProps> = ({ note, onRatingChange }) => {
 
       {/* Botones de acción */}
       <div className="flex space-x-3">
-        <button className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground py-2 px-4 rounded-lg font-medium transition-all duration-200 flex items-center justify-center space-x-2 hover:shadow-lg hover:shadow-primary/25">
+        <button
+          onClick={() => onView ? onView(note) : window.open((note as any).contentUrl || '#', '_blank')}
+          className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground py-2 px-4 rounded-lg font-medium transition-all duration-200 flex items-center justify-center space-x-2 hover:shadow-lg hover:shadow-primary/25"
+        >
           <Eye className="w-4 h-4" />
           <span>Ver</span>
         </button>
-        <button className="flex-1 border border-border hover:border-primary text-foreground hover:text-primary py-2 px-4 rounded-lg font-medium transition-all duration-200 flex items-center justify-center space-x-2 hover:bg-accent">
+        <button
+          onClick={() => onDownload ? onDownload(note.id) : (() => {
+            const url = (note as any).contentUrl;
+            if (url) {
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = '';
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+            }
+          })()}
+          className="flex-1 border border-border hover:border-primary text-foreground hover:text-primary py-2 px-4 rounded-lg font-medium transition-all duration-200 flex items-center justify-center space-x-2 hover:bg-accent"
+        >
           <Download className="w-4 h-4" />
           <span>Descargar</span>
         </button>
